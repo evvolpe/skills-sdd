@@ -1,0 +1,38 @@
+# Sonda: exercita as regras do padrao que o manifesto barrado nao viola,
+# para descobrir se o Trivy as cobre. Nao e entrega, e instrumento de medicao.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sonda
+  namespace: nyx-prod
+spec:
+  replicas: 1                      # 2.3 replica unica em prod
+  selector:
+    matchLabels: {app: sonda}
+  template:
+    metadata:
+      labels: {app: sonda}
+    spec:
+      hostNetwork: true            # 3.6
+      hostPID: true                # 3.6
+      hostIPC: true                # 3.6
+      serviceAccountName: default  # 3.5
+      # 3.4 automountServiceAccountToken ausente
+      # 2.4 sem strategy
+      containers:
+        - name: app                # 1.6 nome generico
+          image: registry.metacortex.io/nyx/api:2.9.1
+          # 2.2 sem readinessProbe e sem livenessProbe
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits:   {cpu: 500m, memory: 512Mi}
+          env:
+            - name: DB_PASSWORD    # 3.3 segredo em texto puro em env
+              value: "Pg#123"
+          securityContext:
+            privileged: true       # 3.6
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}

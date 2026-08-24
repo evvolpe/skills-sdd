@@ -1,0 +1,13 @@
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                   SELECTOR
+deployment.apps/nyx-api        2/2     2            2           50m   api          docker.io/fabricioveronez/kube-news:v1   app=nyxapi
+deployment.apps/nyx-postgres   1/1     1            1           50m   postgres     docker.io/library/postgres:16-alpine     app=nyx-postgres
+
+NAME                                      DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                                   SELECTOR
+replicaset.apps/nyx-api-5fcfcddff6        2         2         2       48m   api          docker.io/fabricioveronez/kube-news:v1   app=nyxapi,pod-template-hash=5fcfcddff6
+replicaset.apps/nyx-api-7f4487c6ff        0         0         0       50m   api          fabricioveronez/kube-news:v1             app=nyxapi,pod-template-hash=7f4487c6ff
+replicaset.apps/nyx-postgres-57b9496c9b   1         1         1       48m   postgres     docker.io/library/postgres:16-alpine     app=nyx-postgres,pod-template-hash=57b9496c9b
+replicaset.apps/nyx-postgres-f6fdc6dbf    0         0         0       50m   postgres     postgres:16-alpine                       app=nyx-postgres,pod-template-hash=f6fdc6dbf
+
+NAME                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/nyx-api        ClusterIP   10.96.40.5     <none>        80/TCP     50m   app=nyx-api
+service/nyx-postgres   ClusterIP   10.96.173.79   <none>        5432/TCP   50m   app=nyx-postgres

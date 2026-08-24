@@ -1,0 +1,13 @@
+# Inventário — host-parque-01 (127.0.0.1)
+Coletado em 2026-08-24 20:54:00 UTC · baseline v1
+
+## Não verificado
+
+| Regra | Motivo |
+|---|---|
+| ssh.login_de_root | exige privilegio que o usuario da coleta nao tem |
+
+## Conforme
+
+so.distribuicao · so.versao_minima · kernel.versao_minima · servicos.ativos · servicos.proibidos · swap.habilitado · portas_em_escuta.publicas_permitidas · portas_em_escuta.somente_rede_interna · chaves_ssh.emitidas_por · ntp.sincronizado
+

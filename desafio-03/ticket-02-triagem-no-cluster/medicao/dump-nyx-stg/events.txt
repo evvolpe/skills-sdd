@@ -1,0 +1,42 @@
+LAST SEEN   TYPE      REASON              OBJECT                               MESSAGE
+50m         Normal    Scheduled           pod/nyx-api-7f4487c6ff-kjzd6         Successfully assigned nyx-stg/nyx-api-7f4487c6ff-kjzd6 to 10.0.10.66
+50m         Normal    Scheduled           pod/nyx-postgres-f6fdc6dbf-dcb6t     Successfully assigned nyx-stg/nyx-postgres-f6fdc6dbf-dcb6t to 10.0.10.254
+48m         Normal    Scheduled           pod/nyx-postgres-57b9496c9b-7vjxk    Successfully assigned nyx-stg/nyx-postgres-57b9496c9b-7vjxk to 10.0.10.66
+48m         Normal    Scheduled           pod/nyx-api-5fcfcddff6-9dthz         Successfully assigned nyx-stg/nyx-api-5fcfcddff6-9dthz to 10.0.10.254
+50m         Normal    Scheduled           pod/nyx-api-7f4487c6ff-fxvtq         Successfully assigned nyx-stg/nyx-api-7f4487c6ff-fxvtq to 10.0.10.44
+47m         Normal    Scheduled           pod/nyx-api-5fcfcddff6-9wdjv         Successfully assigned nyx-stg/nyx-api-5fcfcddff6-9wdjv to 10.0.10.44
+50m         Normal    SuccessfulCreate    replicaset/nyx-postgres-f6fdc6dbf    Created pod: nyx-postgres-f6fdc6dbf-dcb6t
+50m         Normal    ScalingReplicaSet   deployment/nyx-postgres              Scaled up replica set nyx-postgres-f6fdc6dbf from 0 to 1
+50m         Normal    SuccessfulCreate    replicaset/nyx-api-7f4487c6ff        Created pod: nyx-api-7f4487c6ff-kjzd6
+50m         Normal    SuccessfulCreate    replicaset/nyx-api-7f4487c6ff        Created pod: nyx-api-7f4487c6ff-fxvtq
+50m         Normal    ScalingReplicaSet   deployment/nyx-api                   Scaled up replica set nyx-api-7f4487c6ff from 0 to 2
+48m         Normal    SuccessfulCreate    replicaset/nyx-postgres-57b9496c9b   Created pod: nyx-postgres-57b9496c9b-7vjxk
+48m         Normal    ScalingReplicaSet   deployment/nyx-api                   Scaled up replica set nyx-api-5fcfcddff6 from 0 to 1
+48m         Normal    SuccessfulCreate    replicaset/nyx-api-5fcfcddff6        Created pod: nyx-api-5fcfcddff6-9dthz
+48m         Normal    ScalingReplicaSet   deployment/nyx-postgres              Scaled up replica set nyx-postgres-57b9496c9b from 0 to 1
+48m         Warning   Failed              pod/nyx-postgres-f6fdc6dbf-dcb6t     Error: ImageInspectError
+48m         Warning   InspectFailed       pod/nyx-postgres-f6fdc6dbf-dcb6t     Failed to inspect image "": rpc error: code = Unknown desc = short name mode is enforcing, but image name postgres:16-alpine returns ambiguous list
+48m         Normal    Pulling             pod/nyx-api-5fcfcddff6-9dthz         Pulling image "docker.io/fabricioveronez/kube-news:v1"
+48m         Normal    Pulling             pod/nyx-postgres-57b9496c9b-7vjxk    Pulling image "docker.io/library/postgres:16-alpine"
+48m         Normal    Pulled              pod/nyx-postgres-57b9496c9b-7vjxk    Successfully pulled image "docker.io/library/postgres:16-alpine" in 426ms (426ms including waiting). Image size: 290935696 bytes.
+48m         Normal    Created             pod/nyx-postgres-57b9496c9b-7vjxk    Container created
+48m         Normal    Started             pod/nyx-postgres-57b9496c9b-7vjxk    Container started
+48m         Normal    ScalingReplicaSet   deployment/nyx-postgres              Scaled down replica set nyx-postgres-f6fdc6dbf from 1 to 0
+48m         Normal    SuccessfulDelete    replicaset/nyx-postgres-f6fdc6dbf    Deleted pod: nyx-postgres-f6fdc6dbf-dcb6t
+48m         Normal    Pulled              pod/nyx-api-5fcfcddff6-9dthz         Successfully pulled image "docker.io/fabricioveronez/kube-news:v1" in 13.451s (13.451s including waiting). Image size: 191533409 bytes.
+48m         Normal    Created             pod/nyx-api-5fcfcddff6-9dthz         Container created
+48m         Normal    Started             pod/nyx-api-5fcfcddff6-9dthz         Container started
+48m         Warning   Failed              pod/nyx-api-7f4487c6ff-fxvtq         Error: ImageInspectError
+48m         Warning   InspectFailed       pod/nyx-api-7f4487c6ff-fxvtq         Failed to inspect image "": rpc error: code = Unknown desc = short name mode is enforcing, but image name fabricioveronez/kube-news:v1 returns ambiguous list
+47m         Normal    ScalingReplicaSet   deployment/nyx-api                   Scaled up replica set nyx-api-5fcfcddff6 from 1 to 2
+47m         Normal    SuccessfulCreate    replicaset/nyx-api-5fcfcddff6        Created pod: nyx-api-5fcfcddff6-9wdjv
+47m         Normal    SuccessfulDelete    replicaset/nyx-api-7f4487c6ff        Deleted pod: nyx-api-7f4487c6ff-fxvtq
+47m         Warning   Failed              pod/nyx-api-7f4487c6ff-kjzd6         Error: ImageInspectError
+47m         Normal    ScalingReplicaSet   deployment/nyx-api                   Scaled down replica set nyx-api-7f4487c6ff from 2 to 1
+47m         Normal    Pulling             pod/nyx-api-5fcfcddff6-9wdjv         Pulling image "docker.io/fabricioveronez/kube-news:v1"
+47m         Normal    Pulled              pod/nyx-api-5fcfcddff6-9wdjv         Successfully pulled image "docker.io/fabricioveronez/kube-news:v1" in 5.259s (5.259s including waiting). Image size: 191533409 bytes.
+47m         Normal    Created             pod/nyx-api-5fcfcddff6-9wdjv         Container created
+47m         Normal    Started             pod/nyx-api-5fcfcddff6-9wdjv         Container started
+47m         Warning   InspectFailed       pod/nyx-api-7f4487c6ff-kjzd6         Failed to inspect image "": rpc error: code = Unknown desc = short name mode is enforcing, but image name fabricioveronez/kube-news:v1 returns ambiguous list
+47m         Normal    SuccessfulDelete    replicaset/nyx-api-7f4487c6ff        Deleted pod: nyx-api-7f4487c6ff-kjzd6
+47m         Normal    ScalingReplicaSet   deployment/nyx-api                   Scaled down replica set nyx-api-7f4487c6ff from 1 to 0

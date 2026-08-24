@@ -1,0 +1,9 @@
+=== o servidor local responde ===
+GET /       HTTP 200  (8559 bytes)
+GET /dados  HTTP 200  (25298 bytes)
+
+=== nenhuma rota de escrita ===
+POST    HTTP 405  esta aplicacao so le; nao existe rota de escrita
+PUT     HTTP 405  esta aplicacao so le; nao existe rota de escrita
+PATCH   HTTP 405  esta aplicacao so le; nao existe rota de escrita
+DELETE  HTTP 405  esta aplicacao so le; nao existe rota de escrita

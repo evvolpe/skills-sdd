@@ -1,0 +1,4 @@
+NAME                            READY   STATUS    RESTARTS   AGE   IP            NODE          NOMINATED NODE   READINESS GATES   LABELS
+nyx-api-5fcfcddff6-9dthz        1/1     Running   0          48m   10.0.10.199   10.0.10.254   <none>           <none>            app=nyxapi,pod-template-hash=5fcfcddff6,topology.kubernetes.io/region=iad,topology.kubernetes.io/zone=US-ASHBURN-AD-2
+nyx-api-5fcfcddff6-9wdjv        1/1     Running   0          47m   10.0.10.243   10.0.10.44    <none>           <none>            app=nyxapi,pod-template-hash=5fcfcddff6,topology.kubernetes.io/region=iad,topology.kubernetes.io/zone=US-ASHBURN-AD-1
+nyx-postgres-57b9496c9b-7vjxk   1/1     Running   0          48m   10.0.10.15    10.0.10.66    <none>           <none>            app=nyx-postgres,pod-template-hash=57b9496c9b,topology.kubernetes.io/region=iad,topology.kubernetes.io/zone=US-ASHBURN-AD-3

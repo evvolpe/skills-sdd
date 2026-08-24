@@ -1,0 +1,10 @@
+Prova de idempotência — duas execuções consecutivas contra o mesmo host
+
+coletado_em execução 1: 2026-08-24T20:53:23Z
+coletado_em execução 2: 2026-08-24T20:53:25Z
+
+conformidade idêntica : True
+inventário idêntico   : True
+resumo idêntico       : True
+
+relatório inteiro idêntico ignorando coletado_em: True

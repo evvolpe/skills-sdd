@@ -1,0 +1,23 @@
+# Variáveis lidas por src/index.py e documentadas no README do fake-shop.
+# DB_PASSWORD não está aqui: é a única sensível e vai por Secret (3.3).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orion-web-config
+  namespace: orion-prod
+  labels:
+    app.kubernetes.io/name: orion-web
+    app.kubernetes.io/instance: orion-prod
+    app.kubernetes.io/part-of: orion
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: time-orion
+data:
+  DB_HOST: orion-postgres
+  DB_PORT: "5432"
+  DB_NAME: ecommerce
+  DB_USER: ecommerce
+  FLASK_APP: index.py
+  # O prometheus_flask_exporter em modo multiprocesso exige este diretório
+  # existente e gravável; ver o volume tmp/subPath no Deployment.
+  PROMETHEUS_MULTIPROC_DIR: /tmp/metrics

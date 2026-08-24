@@ -1,0 +1,1192 @@
+{
+ "contexto": {
+  "contexto": "context-cluster1-cw34v3uwn2q",
+  "cluster": "cluster-cluster1-cw34v3uwn2q",
+  "servidor": "https://apiserver-do-parque:6443"
+ },
+ "avisos": {},
+ "erro_geral": null,
+ "pods": [
+  {
+   "nome": "coredns-545758b544-bvd5m",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "coredns-545758b544-kh5xz",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "coredns-545758b544-nk9r8",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "csi-oci-node-4j49r",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "csi-oci-node-j6gfh",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "csi-oci-node-tw45l",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "kube-dns-autoscaler-79b8c97c-x7ms2",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "kube-proxy-f58jz",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "kube-proxy-hlhzx",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "kube-proxy-zgxpf",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "proxymux-client-j5j87",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "proxymux-client-st8cr",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 1,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "proxymux-client-zlsqf",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "vcn-native-ip-cni-267tq",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "2/2",
+   "ok": true,
+   "reinicios": 2,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "vcn-native-ip-cni-7cs6c",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "2/2",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "vcn-native-ip-cni-qsjmn",
+   "namespace": "kube-system",
+   "estado": "Running",
+   "prontos": "2/2",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "host-parque-01",
+   "namespace": "lab-dev",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "nyx-api-5d6fbd58cd-756tw",
+   "namespace": "nyx-dev",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 2,
+   "motivo": "Error (1)",
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "nyx-postgres-67c5dc94f-kt6qr",
+   "namespace": "nyx-dev",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "nyx-api-656789474b-p25f9",
+   "namespace": "nyx-prod",
+   "estado": "ImageInspectError",
+   "prontos": "0/1",
+   "ok": false,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "nyx-api-656789474b-qc8m6",
+   "namespace": "nyx-prod",
+   "estado": "ImageInspectError",
+   "prontos": "0/1",
+   "ok": false,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "nyx-api-75b596f597-k2pf5",
+   "namespace": "nyx-prod",
+   "estado": "CrashLoopBackOff",
+   "prontos": "0/1",
+   "ok": false,
+   "reinicios": 31,
+   "motivo": "OOMKilled (137)",
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "nyx-postgres-57b9496c9b-85j96",
+   "namespace": "nyx-prod",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "nyx-api-5fcfcddff6-9dthz",
+   "namespace": "nyx-stg",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "nyx-api-5fcfcddff6-9wdjv",
+   "namespace": "nyx-stg",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "nyx-postgres-57b9496c9b-7vjxk",
+   "namespace": "nyx-stg",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "orion-postgres-9b8c786cb-2hdb5",
+   "namespace": "orion-prod",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "orion-web-c789f8bdc-jsp8s",
+   "namespace": "orion-prod",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "orion-web-c789f8bdc-w9cdx",
+   "namespace": "orion-prod",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "orion-postgres-586bd6b449-sdsn9",
+   "namespace": "orion-stg",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "orion-web-5555b9b68f-64jrv",
+   "namespace": "orion-stg",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  },
+  {
+   "nome": "orion-web-5555b9b68f-kjlt2",
+   "namespace": "orion-stg",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.66"
+  },
+  {
+   "nome": "orion-web-5555b9b68f-vwvc7",
+   "namespace": "orion-stg",
+   "estado": "Running",
+   "prontos": "1/1",
+   "ok": true,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.254"
+  },
+  {
+   "nome": "orion-web-5cfc74cb64-wtq6m",
+   "namespace": "orion-stg",
+   "estado": "ImagePullBackOff",
+   "prontos": "0/1",
+   "ok": false,
+   "reinicios": 0,
+   "motivo": null,
+   "no": "10.0.10.44"
+  }
+ ],
+ "deployments": [
+  {
+   "nome": "coredns",
+   "namespace": "kube-system",
+   "prontos": "3/3",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "kube-dns-autoscaler",
+   "namespace": "kube-system",
+   "prontos": "1/1",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "nyx-api",
+   "namespace": "nyx-dev",
+   "prontos": "1/1",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "nyx-postgres",
+   "namespace": "nyx-dev",
+   "prontos": "1/1",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "nyx-api",
+   "namespace": "nyx-prod",
+   "prontos": "0/2",
+   "ok": false,
+   "razao": "ProgressDeadlineExceeded"
+  },
+  {
+   "nome": "nyx-postgres",
+   "namespace": "nyx-prod",
+   "prontos": "1/1",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "nyx-api",
+   "namespace": "nyx-stg",
+   "prontos": "2/2",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "nyx-postgres",
+   "namespace": "nyx-stg",
+   "prontos": "1/1",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "orion-postgres",
+   "namespace": "orion-prod",
+   "prontos": "1/1",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "orion-web",
+   "namespace": "orion-prod",
+   "prontos": "2/2",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "orion-postgres",
+   "namespace": "orion-stg",
+   "prontos": "1/1",
+   "ok": true,
+   "razao": null
+  },
+  {
+   "nome": "orion-web",
+   "namespace": "orion-stg",
+   "prontos": "3/3",
+   "ok": true,
+   "razao": "ProgressDeadlineExceeded"
+  }
+ ],
+ "services": [
+  {
+   "nome": "kubernetes",
+   "namespace": "default",
+   "tipo": "ClusterIP",
+   "portas": "443→6443, 12250→12250",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "kube-dns",
+   "namespace": "kube-system",
+   "tipo": "ClusterIP",
+   "portas": "53→53, 53→53, 9153→9153",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "nyx-api",
+   "namespace": "nyx-dev",
+   "tipo": "ClusterIP",
+   "portas": "80→http",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "nyx-postgres",
+   "namespace": "nyx-dev",
+   "tipo": "ClusterIP",
+   "portas": "5432→postgres",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "nyx-api",
+   "namespace": "nyx-prod",
+   "tipo": "ClusterIP",
+   "portas": "80→8080",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "nyx-postgres",
+   "namespace": "nyx-prod",
+   "tipo": "ClusterIP",
+   "portas": "5432→5432",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "nyx-api",
+   "namespace": "nyx-stg",
+   "tipo": "ClusterIP",
+   "portas": "80→8080",
+   "endpoint": false,
+   "ok": false
+  },
+  {
+   "nome": "nyx-postgres",
+   "namespace": "nyx-stg",
+   "tipo": "ClusterIP",
+   "portas": "5432→5432",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "orion-postgres",
+   "namespace": "orion-prod",
+   "tipo": "ClusterIP",
+   "portas": "5432→postgres",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "orion-web",
+   "namespace": "orion-prod",
+   "tipo": "ClusterIP",
+   "portas": "80→http",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "orion-postgres",
+   "namespace": "orion-stg",
+   "tipo": "ClusterIP",
+   "portas": "5432→5432",
+   "endpoint": true,
+   "ok": true
+  },
+  {
+   "nome": "orion-web",
+   "namespace": "orion-stg",
+   "tipo": "ClusterIP",
+   "portas": "80→5000",
+   "endpoint": true,
+   "ok": true
+  }
+ ],
+ "eventos": [
+  {
+   "namespace": "nyx-prod",
+   "tipo": "Warning",
+   "motivo": "BackOff",
+   "objeto": "Pod/nyx-api-75b596f597-k2pf5",
+   "mensagem": "Back-off restarting failed container api in pod nyx-api-75b596f597-k2pf5_nyx-prod(bfe9d586-86bf-41f2-87b1-f01e7af23b44)",
+   "contagem": 119,
+   "quando": "2026-08-24T21:02:46Z"
+  },
+  {
+   "namespace": "nyx-prod",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/nyx-api-75b596f597-k2pf5",
+   "mensagem": "Container image \"docker.io/fabricioveronez/kube-news:v1\" already present on machine and can be accessed by the pod",
+   "contagem": 31,
+   "quando": "2026-08-24T21:01:23Z"
+  },
+  {
+   "namespace": "nyx-prod",
+   "tipo": "Warning",
+   "motivo": "InspectFailed",
+   "objeto": "Pod/nyx-api-656789474b-p25f9",
+   "mensagem": "Failed to inspect image \"\": rpc error: code = Unknown desc = short name mode is enforcing, but image name fabricioveronez/kube-news:v1 returns ambiguous list",
+   "contagem": 622,
+   "quando": "2026-08-24T20:59:42Z"
+  },
+  {
+   "namespace": "nyx-prod",
+   "tipo": "Warning",
+   "motivo": "InspectFailed",
+   "objeto": "Pod/nyx-api-656789474b-qc8m6",
+   "mensagem": "Failed to inspect image \"\": rpc error: code = Unknown desc = short name mode is enforcing, but image name fabricioveronez/kube-news:v1 returns ambiguous list",
+   "contagem": 626,
+   "quando": "2026-08-24T20:59:42Z"
+  },
+  {
+   "namespace": "orion-stg",
+   "tipo": "Normal",
+   "motivo": "BackOff",
+   "objeto": "Pod/orion-web-5cfc74cb64-wtq6m",
+   "mensagem": "Back-off pulling image \"docker.io/fabricioveronez/fake-shop:v1.14.2\"",
+   "contagem": 573,
+   "quando": "2026-08-24T20:59:31Z"
+  },
+  {
+   "namespace": "orion-stg",
+   "tipo": "Warning",
+   "motivo": "Failed",
+   "objeto": "Pod/orion-web-5cfc74cb64-wtq6m",
+   "mensagem": "Error: ImagePullBackOff",
+   "contagem": 573,
+   "quando": "2026-08-24T20:59:31Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Killing",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Stopping container web",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:55Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "SuccessfulDelete",
+   "objeto": "ReplicaSet/orion-web-6cc658c56f",
+   "mensagem": "Deleted pod: orion-web-6cc658c56f-qv6mx",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:55Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/orion-web",
+   "mensagem": "Scaled down replica set orion-web-6cc658c56f from 1 to 0",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:55Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Unhealthy",
+   "objeto": "Pod/orion-web-c789f8bdc-jsp8s",
+   "mensagem": "Startup probe failed: Get \"http://10.0.10.67:5000/metrics\": dial tcp 10.0.10.67:5000: connect: connection refused",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:50Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/orion-web-c789f8bdc-jsp8s",
+   "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:47Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/orion-web-c789f8bdc-jsp8s",
+   "mensagem": "Container created",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:47Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Started",
+   "objeto": "Pod/orion-web-c789f8bdc-jsp8s",
+   "mensagem": "Container started",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:47Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Killing",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Stopping container web",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:44Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "SuccessfulDelete",
+   "objeto": "ReplicaSet/orion-web-6cc658c56f",
+   "mensagem": "Deleted pod: orion-web-6cc658c56f-rsp7r",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:44Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "SuccessfulCreate",
+   "objeto": "ReplicaSet/orion-web-c789f8bdc",
+   "mensagem": "Created pod: orion-web-c789f8bdc-jsp8s",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:44Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/orion-web",
+   "mensagem": "Scaled down replica set orion-web-6cc658c56f from 2 to 1",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:44Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/orion-web",
+   "mensagem": "Scaled up replica set orion-web-c789f8bdc from 1 to 2",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:44Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Scheduled",
+   "objeto": "Pod/orion-web-c789f8bdc-jsp8s",
+   "mensagem": "Successfully assigned orion-prod/orion-web-c789f8bdc-jsp8s to 10.0.10.44",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:44.711447Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Unhealthy",
+   "objeto": "Pod/orion-web-c789f8bdc-w9cdx",
+   "mensagem": "Startup probe failed: Get \"http://10.0.10.38:5000/metrics\": dial tcp 10.0.10.38:5000: connect: connection refused",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:39Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Unhealthy",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Readiness probe failed: HTTP probe failed with statuscode: 500",
+   "contagem": 10,
+   "quando": "2026-08-24T20:58:37Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/orion-web-c789f8bdc-w9cdx",
+   "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:36Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/orion-web-c789f8bdc-w9cdx",
+   "mensagem": "Container created",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:36Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Started",
+   "objeto": "Pod/orion-web-c789f8bdc-w9cdx",
+   "mensagem": "Container started",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:36Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "SuccessfulCreate",
+   "objeto": "ReplicaSet/orion-web-c789f8bdc",
+   "mensagem": "Created pod: orion-web-c789f8bdc-w9cdx",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:34Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/orion-web",
+   "mensagem": "Scaled up replica set orion-web-c789f8bdc from 0 to 1",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:34Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Scheduled",
+   "objeto": "Pod/orion-web-c789f8bdc-w9cdx",
+   "mensagem": "Successfully assigned orion-prod/orion-web-c789f8bdc-w9cdx to 10.0.10.254",
+   "contagem": 1,
+   "quando": "2026-08-24T20:58:34.098874Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Unhealthy",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Readiness probe failed: HTTP probe failed with statuscode: 500",
+   "contagem": 9,
+   "quando": "2026-08-24T20:58:30Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/nyx-api-5d6fbd58cd-756tw",
+   "mensagem": "Container created",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:22Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Started",
+   "objeto": "Pod/nyx-api-5d6fbd58cd-756tw",
+   "mensagem": "Container started",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:22Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Warning",
+   "motivo": "Unhealthy",
+   "objeto": "Pod/nyx-api-5d6fbd58cd-756tw",
+   "mensagem": "Readiness probe failed: Get \"http://10.0.10.64:8080/ready\": dial tcp 10.0.10.64:8080: connect: connection refused",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:22Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/nyx-api-5d6fbd58cd-756tw",
+   "mensagem": "Container image \"docker.io/fabricioveronez/kube-news:v1\" already present on machine and can be accessed by the pod",
+   "contagem": 5,
+   "quando": "2026-08-24T20:57:21Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Warning",
+   "motivo": "BackOff",
+   "objeto": "Pod/nyx-api-5d6fbd58cd-756tw",
+   "mensagem": "Back-off restarting failed container api in pod nyx-api-5d6fbd58cd-756tw_nyx-dev(42ccce6e-b8c4-4a65-95eb-0a15c2d15e6f)",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:10Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Unhealthy",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Startup probe failed: Get \"http://10.0.10.221:5000/metrics\": dial tcp 10.0.10.221:5000: connect: connection refused",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:06Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Unhealthy",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Startup probe failed: Get \"http://10.0.10.28:5000/metrics\": dial tcp 10.0.10.28:5000: connect: connection refused",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:06Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr",
+   "mensagem": "Container created",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:05Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Started",
+   "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr",
+   "mensagem": "Container started",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:05Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5",
+   "mensagem": "Container image \"docker.io/library/postgres:16-alpine\" already present on machine and can be accessed by the pod",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:05Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5",
+   "mensagem": "Container created",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:05Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Started",
+   "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5",
+   "mensagem": "Container started",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:05Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr",
+   "mensagem": "Container image \"docker.io/library/postgres:16-alpine\" already present on machine and can be accessed by the pod",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:04Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Container created",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:04Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Started",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Container started",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:04Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Container created",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:03Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Started",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Container started",
+   "contagem": 1,
+   "quando": "2026-08-24T20:57:03Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:03Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Pulled",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod",
+   "contagem": 3,
+   "quando": "2026-08-24T20:57:02Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Warning",
+   "motivo": "Failed",
+   "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr",
+   "mensagem": "Error: secret \"nyx-db\" not found",
+   "contagem": 2,
+   "quando": "2026-08-24T20:56:54Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Warning",
+   "motivo": "Failed",
+   "objeto": "Pod/nyx-api-5d6fbd58cd-756tw",
+   "mensagem": "Error: secret \"nyx-db\" not found",
+   "contagem": 2,
+   "quando": "2026-08-24T20:56:51Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "SuccessfulCreate",
+   "objeto": "ReplicaSet/nyx-postgres-67c5dc94f",
+   "mensagem": "Created pod: nyx-postgres-67c5dc94f-kt6qr",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:51Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/nyx-postgres",
+   "mensagem": "Scaled up replica set nyx-postgres-67c5dc94f from 0 to 1",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:51Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Scheduled",
+   "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr",
+   "mensagem": "Successfully assigned nyx-dev/nyx-postgres-67c5dc94f-kt6qr to 10.0.10.66",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:51.102726Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Failed",
+   "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5",
+   "mensagem": "Error: secret \"orion-db\" not found",
+   "contagem": 2,
+   "quando": "2026-08-24T20:56:50Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "SuccessfulCreate",
+   "objeto": "ReplicaSet/nyx-api-5d6fbd58cd",
+   "mensagem": "Created pod: nyx-api-5d6fbd58cd-756tw",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:49Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/nyx-api",
+   "mensagem": "Scaled up replica set nyx-api-5d6fbd58cd from 0 to 1",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:49Z"
+  },
+  {
+   "namespace": "nyx-dev",
+   "tipo": "Normal",
+   "motivo": "Scheduled",
+   "objeto": "Pod/nyx-api-5d6fbd58cd-756tw",
+   "mensagem": "Successfully assigned nyx-dev/nyx-api-5d6fbd58cd-756tw to 10.0.10.44",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:49.359181Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Failed",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Error: secret \"orion-db\" not found",
+   "contagem": 2,
+   "quando": "2026-08-24T20:56:48Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Warning",
+   "motivo": "Failed",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Error: secret \"orion-db\" not found",
+   "contagem": 2,
+   "quando": "2026-08-24T20:56:48Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "SuccessfulCreate",
+   "objeto": "ReplicaSet/orion-postgres-9b8c786cb",
+   "mensagem": "Created pod: orion-postgres-9b8c786cb-2hdb5",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:47Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/orion-postgres",
+   "mensagem": "Scaled up replica set orion-postgres-9b8c786cb from 0 to 1",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:47Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Scheduled",
+   "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5",
+   "mensagem": "Successfully assigned orion-prod/orion-postgres-9b8c786cb-2hdb5 to 10.0.10.254",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:47.302528Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "SuccessfulCreate",
+   "objeto": "ReplicaSet/orion-web-6cc658c56f",
+   "mensagem": "Created pod: orion-web-6cc658c56f-rsp7r",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:46Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "SuccessfulCreate",
+   "objeto": "ReplicaSet/orion-web-6cc658c56f",
+   "mensagem": "Created pod: orion-web-6cc658c56f-qv6mx",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:46Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Scheduled",
+   "objeto": "Pod/orion-web-6cc658c56f-qv6mx",
+   "mensagem": "Successfully assigned orion-prod/orion-web-6cc658c56f-qv6mx to 10.0.10.66",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:46.182924Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "Scheduled",
+   "objeto": "Pod/orion-web-6cc658c56f-rsp7r",
+   "mensagem": "Successfully assigned orion-prod/orion-web-6cc658c56f-rsp7r to 10.0.10.44",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:46.165427Z"
+  },
+  {
+   "namespace": "orion-prod",
+   "tipo": "Normal",
+   "motivo": "ScalingReplicaSet",
+   "objeto": "Deployment/orion-web",
+   "mensagem": "Scaled up replica set orion-web-6cc658c56f from 0 to 2",
+   "contagem": 1,
+   "quando": "2026-08-24T20:56:45Z"
+  },
+  {
+   "namespace": "nyx-prod",
+   "tipo": "Normal",
+   "motivo": "Created",
+   "objeto": "Pod/nyx-api-75b596f597-k2pf5",
+   "mensagem": "Container created",
+   "contagem": 31,
+   "quando": "2026-08-24T20:56:12Z"
+  }
+ ],
+ "namespaces": [
+  {
+   "nome": "default",
+   "fase": "Active",
+   "pods": 0
+  },
+  {
+   "nome": "kube-node-lease",
+   "fase": "Active",
+   "pods": 0
+  },
+  {
+   "nome": "kube-public",
+   "fase": "Active",
+   "pods": 0
+  },
+  {
+   "nome": "kube-system",
+   "fase": "Active",
+   "pods": 16
+  },
+  {
+   "nome": "lab-dev",
+   "fase": "Active",
+   "pods": 1
+  },
+  {
+   "nome": "nyx-dev",
+   "fase": "Active",
+   "pods": 2
+  },
+  {
+   "nome": "nyx-prod",
+   "fase": "Active",
+   "pods": 4
+  },
+  {
+   "nome": "nyx-stg",
+   "fase": "Active",
+   "pods": 3
+  },
+  {
+   "nome": "orion-prod",
+   "fase": "Active",
+   "pods": 3
+  },
+  {
+   "nome": "orion-stg",
+   "fase": "Active",
+   "pods": 5
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+ERRO  1.1  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — nome 'NyxAPI' não está em kebab-case
+ERRO  1.3  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — faltam os rótulos: app.kubernetes.io/name, app.kubernetes.io/instance, app.kubernetes.io/part-of, app.kubernetes.io/managed-by
+ERRO  1.3  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — template do pod sem os rótulos: app.kubernetes.io/name, app.kubernetes.io/instance, app.kubernetes.io/part-of, app.kubernetes.io/managed-by
+ERRO  2.3  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — replicas=1 em prod; mínimo 2
+ERRO  2.4  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — prod exige RollingUpdate com maxUnavailable: 0
+ERRO  3.4  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — sem automountServiceAccountToken: false no pod nem na ServiceAccount
+ERRO  2.2  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI [container api] — sem readinessProbe
+ERRO  2.2  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI [container api] — sem livenessProbe
+ERRO  3.3  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI [container api] — env 'DATABASE_URL' com valor em texto puro; use valueFrom.secretKeyRef
+ERRO  1.3  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Service/nyx-api — faltam os rótulos: app.kubernetes.io/name, app.kubernetes.io/instance, app.kubernetes.io/part-of, app.kubernetes.io/managed-by
+ERRO  1.4  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Service/nyx-api — nenhum pod da entrada casa com o seletor {'app': 'nyx-api'} — o Service sobe sem Endpoints e não entrega tráfego
+AVISO 1.5  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — sem anotação metacortex.io/owner
+AVISO 3.5  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Deployment/NyxAPI — usa a ServiceAccount default do namespace
+AVISO 1.5  execucoes/02-conferencia-nyx/manifesto-barrado.yaml:Service/nyx-api — sem anotação metacortex.io/owner
+
+2 objeto(s) — 11 erro(s), 3 aviso(s)
+Não conferido aqui (é do `trivy config`): 2.1 resources, 3.1 tag, 3.2 securityContext, 3.6 host/privileged.

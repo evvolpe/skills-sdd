@@ -1,0 +1,18 @@
+=== a) endereço que não resolve ===
+ERRO: nao-existe.invalido — endereço inalcançável (host não resolvido ou sem rota)
+codigo=2
+
+=== b) SSH fora do ar (porta sem nada escutando) ===
+ERRO: 127.0.0.1 — SSH fora do ar no host (connection refused)
+codigo=2
+=== c) chave recusada ===
+ERRO: 127.0.0.1 — chave recusada pelo host (permission denied)
+codigo=2
+
+=== d) timeout (endereço que não responde) ===
+ERRO: 10.255.255.1 — tempo esgotado ao conectar (timeout)
+codigo=2
+
+=== e) chave inexistente (erro de uso) ===
+ERRO: chave privada não encontrada em <chave>
+codigo=3

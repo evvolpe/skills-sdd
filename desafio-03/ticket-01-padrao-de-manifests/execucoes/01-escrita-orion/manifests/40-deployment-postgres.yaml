@@ -1,0 +1,121 @@
+# O padrão não trata de dado persistente — nenhuma das 19 regras fala de volume.
+# Este banco usa emptyDir de propósito: é o par de laboratório do fake-shop. No
+# parque, dado de cliente vive em StatefulSet com PVC, e essa decisão é do
+# Construct, não deste manifesto.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orion-postgres
+  namespace: orion-prod
+  labels:
+    app.kubernetes.io/name: orion-postgres
+    app.kubernetes.io/instance: orion-prod
+    app.kubernetes.io/part-of: orion
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: time-orion
+    metacortex.io/runbook: https://wiki.metacortex.io/runbooks/orion-postgres
+spec:
+  # 2.3 pede 2 réplicas em prod. Postgres de instância única não replica por
+  # cópia de pod — subir 2 daria dois bancos distintos sobre o mesmo Service.
+  # Exceção consciente à 2.3, que precisa de aprovação escrita de Segurança &
+  # Compliance no PR, com prazo, conforme a seção Exceções do padrão.
+  replicas: 1
+  strategy:
+    # Recreate, e não RollingUpdate: dois postgres não podem montar o mesmo
+    # volume ao mesmo tempo. Também é exceção à 2.4 e vai no mesmo pedido.
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: orion-postgres
+      app.kubernetes.io/instance: orion-prod
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: orion-postgres
+        app.kubernetes.io/instance: orion-prod
+        app.kubernetes.io/part-of: orion
+        app.kubernetes.io/managed-by: platform
+    spec:
+      serviceAccountName: orion-postgres
+      automountServiceAccountToken: false
+      # 2.6 postgres precisa de tempo para o checkpoint de shutdown.
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          image: registry.metacortex.io/orion/postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: postgres
+              containerPort: 5432
+              protocol: TCP
+          env:
+            - name: POSTGRES_DB
+              value: ecommerce
+            - name: POSTGRES_USER
+              value: ecommerce
+            - name: POSTGRES_PASSWORD                # 3.3
+              valueFrom:
+                secretKeyRef:
+                  name: orion-db
+                  key: password
+            # O initdb exige ser dono do diretório de dados com permissão 0700.
+            # O ponto de montagem pertence a root com grupo do fsGroup, então
+            # PGDATA aponta para um subdiretório que o próprio initdb cria.
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            # Ponto de partida: postgres 16 ocioso fica em ~120Mi; shared_buffers
+            # padrão é 128MB. Reavaliar com consumo real.
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          # 2.2 readiness pergunta se o banco aceita conexão — é o que decide se
+          # ele entra nos endpoints.
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "ecommerce", "-d", "ecommerce"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          # 2.2 liveness só pergunta se o processo ainda atende na porta. Usar
+          # pg_isready aqui também reiniciaria o banco por lentidão de consulta.
+          livenessProbe:
+            tcpSocket:
+              port: postgres
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            privileged: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: dados
+              mountPath: /var/lib/postgresql/data
+            # readOnlyRootFilesystem: o postgres cria o socket unix aqui.
+            - name: run
+              mountPath: /var/run/postgresql
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: dados
+          emptyDir: {}
+        - name: run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

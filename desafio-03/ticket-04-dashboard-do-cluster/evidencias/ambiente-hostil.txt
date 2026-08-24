@@ -1,0 +1,17 @@
+=== 1) cluster não responde ===
+erro_geral: {"tipo": "inalcancavel", "mensagem": "The connection to the server 127.0.0.1:1 was refused - did you specify the right host or port?"}
+paineis vazios, sem stack trace: True
+
+=== 2) credencial inválida ===
+erro_geral: {"tipo": "credencial", "mensagem": "You must be logged in to the server (the server has asked for the client to provide credentials)"}
+
+=== 3) permissão negada para UM tipo (contexto de leitura restrita) ===
+erro_geral : None
+avisos     : {"eventos": {"tipo": "proibido", "mensagem": "Error from server (Forbidden): events is forbidden: User \"system:serviceaccount:default:platform-ro\" cannot list resource \"events\" in API group \"\" at the cluster scope: . Opc-Request-Id: <nil>"}}
+
+Os demais painéis continuam funcionando:
+  namespaces     10 itens
+  pods           34 itens
+  deployments    12 itens
+  services       12 itens
+  eventos         0 itens

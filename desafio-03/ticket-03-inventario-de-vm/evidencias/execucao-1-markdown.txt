@@ -1,0 +1,24 @@
+# Inventário — host-parque-01 (127.0.0.1)
+Coletado em 2026-08-24 20:50:56 UTC · baseline v1
+
+## Desvios
+
+| Severidade | Regra | Esperado | Encontrado |
+|---|---|---|---|
+| crítico | portas_em_escuta.publicas_permitidas | 22 | publicas fora da lista: 111 |
+| crítico | portas_em_escuta.somente_rede_interna | 9100 | 9100 em 0.0.0.0 |
+| crítico | chaves_ssh.emitidas_por | metacortex-platform | dozer@notebook-pessoal |
+| alto | servicos.ativos | ssh, containerd, node_exporter, chrony | containerd: ausente, node_exporter: ausente, chrony: ausente |
+| alto | servicos.proibidos | telnet.socket, rpcbind.socket | rpcbind.socket: active |
+| médio | kernel.versao_minima | 6.5 | 5.15.0-317.197.5.1.el8uek.aarch64 |
+
+## Não verificado
+
+| Regra | Motivo |
+|---|---|
+| ssh.login_de_root | exige privilegio que o usuario da coleta nao tem |
+
+## Conforme
+
+so.distribuicao · so.versao_minima · swap.habilitado · ntp.sincronizado
+

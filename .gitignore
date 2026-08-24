@@ -1,0 +1,7 @@
+# Dependências do OpenSpec, instaladas localmente pelo `openspec init`.
+node_modules/
+package-lock.json
+
+# Artefatos de execução do Python
+__pycache__/
+*.pyc

@@ -1,0 +1,229 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"nyx-api","namespace":"nyx-stg"},"spec":{"ports":[{"port":80,"targetPort":8080}],"selector":{"app":"nyx-api"}}}
+    creationTimestamp: "2026-08-24T18:44:40Z"
+    name: nyx-api
+    namespace: nyx-stg
+    resourceVersion: "362872939"
+    uid: c0160956-5084-4bdf-a1fc-89318288fd5b
+  spec:
+    clusterIP: 10.96.40.5
+    clusterIPs:
+    - 10.96.40.5
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: nyx-api
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"nyx-postgres","namespace":"nyx-stg"},"spec":{"ports":[{"port":5432,"targetPort":5432}],"selector":{"app":"nyx-postgres"}}}
+    creationTimestamp: "2026-08-24T18:44:39Z"
+    name: nyx-postgres
+    namespace: nyx-stg
+    resourceVersion: "362872907"
+    uid: d2d7ecdd-c5a0-49c7-967b-03f8c94656c0
+  spec:
+    clusterIP: 10.96.173.79
+    clusterIPs:
+    - 10.96.173.79
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 5432
+      protocol: TCP
+      targetPort: 5432
+    selector:
+      app: nyx-postgres
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"nyx-api","namespace":"nyx-stg"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"nyxapi"}},"template":{"metadata":{"labels":{"app":"nyxapi"}},"spec":{"containers":[{"env":[{"name":"DB_HOST","value":"nyx-postgres"},{"name":"DB_DATABASE","value":"kubedevnews"},{"name":"DB_USERNAME","value":"kubedevnews"},{"name":"DB_PASSWORD","value":"Pg#123"}],"image":"docker.io/fabricioveronez/kube-news:v1","livenessProbe":{"httpGet":{"path":"/health","port":8080},"initialDelaySeconds":20},"name":"api","ports":[{"containerPort":8080}],"readinessProbe":{"httpGet":{"path":"/ready","port":8080},"initialDelaySeconds":10}}]}}}}
+    creationTimestamp: "2026-08-24T18:44:39Z"
+    generation: 2
+    name: nyx-api
+    namespace: nyx-stg
+    resourceVersion: "362874218"
+    uid: 4dc27a2e-67fc-4466-bc0a-e4f9f0fc3145
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: nyxapi
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: nyxapi
+      spec:
+        containers:
+        - env:
+          - name: DB_HOST
+            value: nyx-postgres
+          - name: DB_DATABASE
+            value: kubedevnews
+          - name: DB_USERNAME
+            value: kubedevnews
+          - name: DB_PASSWORD
+            value: Pg#123
+          image: docker.io/fabricioveronez/kube-news:v1
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: api
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /ready
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2026-08-24T18:47:07Z"
+      lastUpdateTime: "2026-08-24T18:47:07Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-24T18:44:39Z"
+      lastUpdateTime: "2026-08-24T18:47:07Z"
+      message: ReplicaSet "nyx-api-5fcfcddff6" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"nyx-postgres","namespace":"nyx-stg"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"nyx-postgres"}},"template":{"metadata":{"labels":{"app":"nyx-postgres"}},"spec":{"containers":[{"env":[{"name":"POSTGRES_DB","value":"kubedevnews"},{"name":"POSTGRES_USER","value":"kubedevnews"},{"name":"POSTGRES_PASSWORD","value":"Pg#123"}],"image":"docker.io/library/postgres:16-alpine","name":"postgres","ports":[{"containerPort":5432}]}]}}}}
+    creationTimestamp: "2026-08-24T18:44:39Z"
+    generation: 2
+    name: nyx-postgres
+    namespace: nyx-stg
+    resourceVersion: "362873844"
+    uid: 4c703a59-3a22-458b-8d1f-d71c8a116c15
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: nyx-postgres
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: nyx-postgres
+      spec:
+        containers:
+        - env:
+          - name: POSTGRES_DB
+            value: kubedevnews
+          - name: POSTGRES_USER
+            value: kubedevnews
+          - name: POSTGRES_PASSWORD
+            value: Pg#123
+          image: docker.io/library/postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          name: postgres
+          ports:
+          - containerPort: 5432
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-08-24T18:46:21Z"
+      lastUpdateTime: "2026-08-24T18:46:21Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-08-24T18:44:39Z"
+      lastUpdateTime: "2026-08-24T18:46:21Z"
+      message: ReplicaSet "nyx-postgres-57b9496c9b" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,24 @@
+# 4.5 o Service publica 80 e encaminha para a porta 5000 do container,
+# referenciada pelo nome http para não duplicar o número.
+apiVersion: v1
+kind: Service
+metadata:
+  name: orion-web
+  namespace: orion-prod
+  labels:
+    app.kubernetes.io/name: orion-web
+    app.kubernetes.io/instance: orion-prod
+    app.kubernetes.io/part-of: orion
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: time-orion
+spec:
+  type: ClusterIP
+  selector:                                        # 1.4
+    app.kubernetes.io/name: orion-web
+    app.kubernetes.io/instance: orion-prod
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

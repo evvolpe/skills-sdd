@@ -1,0 +1,189 @@
+# Manifesto barrado, corrigido. Cada mudança está justificada em conferencia.md.
+# O Secret nyx-db NÃO está aqui, por causa da 3.3: precisa existir no namespace
+# antes do apply, com a chave "password". A senha antiga vazou no Git e tem que
+# ser rotacionada, não reaproveitada.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: nyx-api
+  namespace: nyx-prod
+  labels:
+    app.kubernetes.io/name: nyx-api
+    app.kubernetes.io/instance: nyx-prod
+    app.kubernetes.io/part-of: nyx
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: time-nyx
+automountServiceAccountToken: false                 # 3.4
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nyx-api-config
+  namespace: nyx-prod
+  labels:
+    app.kubernetes.io/name: nyx-api
+    app.kubernetes.io/instance: nyx-prod
+    app.kubernetes.io/part-of: nyx
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: time-nyx
+data:
+  # Nomes lidos por src/models/post.js. O manifesto original injetava
+  # DATABASE_URL, que o kube-news não lê em lugar nenhum.
+  DB_HOST: nyx-postgres
+  DB_PORT: "5432"
+  DB_DATABASE: kubedevnews
+  DB_USERNAME: kubedevnews
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nyx-api                                     # 1.1 era NyxAPI
+  namespace: nyx-prod
+  labels:                                           # 1.3 não existiam
+    app.kubernetes.io/name: nyx-api
+    app.kubernetes.io/instance: nyx-prod
+    app.kubernetes.io/part-of: nyx
+    app.kubernetes.io/managed-by: platform
+  annotations:                                      # 1.5
+    metacortex.io/owner: time-nyx
+    metacortex.io/runbook: https://wiki.metacortex.io/runbooks/nyx-api
+spec:
+  replicas: 2                                       # 2.3 era 1
+  revisionHistoryLimit: 5
+  strategy:                                         # 2.4 não existia
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:                                    # 1.4
+      app.kubernetes.io/name: nyx-api
+      app.kubernetes.io/instance: nyx-prod
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nyx-api
+        app.kubernetes.io/instance: nyx-prod
+        app.kubernetes.io/part-of: nyx
+        app.kubernetes.io/managed-by: platform
+        app: nyx-api                                # compatibilidade com seletor antigo
+    spec:
+      serviceAccountName: nyx-api                   # 3.5 era a default
+      automountServiceAccountToken: false           # 3.4
+      terminationGracePeriodSeconds: 30             # 2.6 API HTTP drena rápido
+      securityContext:                              # 3.2 nível de pod
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: nyx-api
+              app.kubernetes.io/instance: nyx-prod
+      containers:
+        - name: api                                 # 1.6 já estava certo
+          # 3.1 era :latest. A tag abaixo é placeholder: a válida é a que o Loom
+          # promoveu ao espelhar, não a que o release anunciou.
+          image: registry.metacortex.io/nyx/api:2.9.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080                   # app.listen(8080)
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: nyx-api-config
+          env:
+            - name: DB_PASSWORD                     # 3.3 era senha em texto puro
+              valueFrom:
+                secretKeyRef:
+                  name: nyx-db
+                  key: password
+          resources:                                # 2.1 não existia
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            # Ponto de partida, não medição: Node/Express ocioso fica em ~90Mi.
+            # Reavaliar com consumo em regime (regra de 1,5x-2x).
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          # 2.2 nenhuma das duas existia. /ready e /health vêm de
+          # src/system-life.js e nenhum dos dois consulta o Postgres — ver a
+          # ressalva sobre readiness otimista em conferencia.md.
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          securityContext:                          # 3.2 nível de container
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            privileged: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nyx-api
+  namespace: nyx-prod
+  labels:
+    app.kubernetes.io/name: nyx-api
+    app.kubernetes.io/instance: nyx-prod
+    app.kubernetes.io/part-of: nyx
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: time-nyx
+spec:
+  type: ClusterIP
+  selector:                                         # 1.4 era app: nyx-api
+    app.kubernetes.io/name: nyx-api                 # contra pod app: nyxapi
+    app.kubernetes.io/instance: nyx-prod
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: nyx-api
+  namespace: nyx-prod
+  labels:
+    app.kubernetes.io/name: nyx-api
+    app.kubernetes.io/instance: nyx-prod
+    app.kubernetes.io/part-of: nyx
+    app.kubernetes.io/managed-by: platform
+  annotations:
+    metacortex.io/owner: time-nyx
+spec:
+  minAvailable: 1                                   # 2.5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nyx-api
+      app.kubernetes.io/instance: nyx-prod

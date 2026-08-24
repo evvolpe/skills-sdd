@@ -1,0 +1,536 @@
+{
+  "host": {
+    "endereco": "127.0.0.1",
+    "hostname": "host-parque-01",
+    "coletado_em": "2026-08-24T20:53:25Z"
+  },
+  "inventario": {
+    "so": {
+      "distribuicao": "ubuntu",
+      "versao": "22.04"
+    },
+    "kernel": {
+      "versao": "5.15.0-317.197.5.1.el8uek.aarch64"
+    },
+    "servicos": [
+      {
+        "nome": "apt-daily-upgrade.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "apt-daily.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "auditd.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "connman.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-daily.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-failure@cron-daily.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-failure@cron-hourly.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-failure@cron-monthly.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-failure@cron-weekly.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-hourly.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-monthly.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-update.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "cron-weekly.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "dbus.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "display-manager.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "dmesg.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "dpkg-db-backup.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "e2scrub_all.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "e2scrub_reap.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "emergency.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "fstrim.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "kmod-static-nodes.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "modprobe@configfs.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "modprobe@drm.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "modprobe@efi_pstore.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "modprobe@fuse.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "motd-news.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "NetworkManager.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "packagekit.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "plymouth-start.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "polkit.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "rescue.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "rpcbind.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "rsyslog.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "ssh.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-ask-password-console.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-ask-password-wall.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-binfmt.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-boot-system-token.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-fsck-root.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-fsckd.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-initctl.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-journal-flush.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-journald.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-logind.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-machine-id-commit.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-modules-load.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-networkd.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-pstore.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-random-seed.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-remount-fs.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-resolved.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-sysctl.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-sysusers.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-tmpfiles-clean.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-tmpfiles-setup-dev.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-tmpfiles-setup.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-udevd.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-update-done.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-update-utmp-runlevel.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-update-utmp.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-user-sessions.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-vconsole-setup.service",
+        "tipo": "service",
+        "estado": "inactive"
+      },
+      {
+        "nome": "user-runtime-dir@1000.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "user@1000.service",
+        "tipo": "service",
+        "estado": "active"
+      },
+      {
+        "nome": "dbus.socket",
+        "tipo": "socket",
+        "estado": "active"
+      },
+      {
+        "nome": "rpcbind.socket",
+        "tipo": "socket",
+        "estado": "active"
+      },
+      {
+        "nome": "syslog.socket",
+        "tipo": "socket",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-fsckd.socket",
+        "tipo": "socket",
+        "estado": "inactive"
+      },
+      {
+        "nome": "systemd-initctl.socket",
+        "tipo": "socket",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-journald-audit.socket",
+        "tipo": "socket",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-journald-dev-log.socket",
+        "tipo": "socket",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-journald.socket",
+        "tipo": "socket",
+        "estado": "active"
+      },
+      {
+        "nome": "systemd-networkd.socket",
+        "tipo": "socket",
+        "estado": "inactive"
+      }
+    ],
+    "swap": {
+      "habilitado": false,
+      "tamanho": null
+    },
+    "portas_em_escuta": [
+      {
+        "porta": 22,
+        "bind": "0.0.0.0",
+        "processo": null
+      },
+      {
+        "porta": 111,
+        "bind": "0.0.0.0",
+        "processo": null
+      },
+      {
+        "porta": 9100,
+        "bind": "0.0.0.0",
+        "processo": null
+      },
+      {
+        "porta": 53,
+        "bind": "127.0.0.53%lo",
+        "processo": null
+      },
+      {
+        "porta": 22,
+        "bind": "::",
+        "processo": null
+      },
+      {
+        "porta": 111,
+        "bind": "::",
+        "processo": null
+      }
+    ],
+    "chaves_ssh": [
+      {
+        "identificacao": "platform@metacortex-platform"
+      },
+      {
+        "identificacao": "dozer@notebook-pessoal"
+      }
+    ],
+    "ssh": {
+      "login_de_root": null
+    },
+    "ntp": {
+      "sincronizado": true,
+      "mecanismo": null
+    }
+  },
+  "conformidade": [
+    {
+      "regra": "so.distribuicao",
+      "esperado": "ubuntu",
+      "encontrado": "ubuntu",
+      "veredito": "conforme"
+    },
+    {
+      "regra": "so.versao_minima",
+      "esperado": "22.04",
+      "encontrado": "22.04",
+      "veredito": "conforme"
+    },
+    {
+      "regra": "kernel.versao_minima",
+      "esperado": "6.5",
+      "encontrado": "5.15.0-317.197.5.1.el8uek.aarch64",
+      "veredito": "desvio",
+      "severidade": "medio"
+    },
+    {
+      "regra": "servicos.ativos",
+      "esperado": [
+        "ssh",
+        "containerd",
+        "node_exporter",
+        "chrony"
+      ],
+      "encontrado": "containerd: ausente, node_exporter: ausente, chrony: ausente",
+      "veredito": "desvio",
+      "severidade": "alto"
+    },
+    {
+      "regra": "servicos.proibidos",
+      "esperado": [
+        "telnet.socket",
+        "rpcbind.socket"
+      ],
+      "encontrado": "rpcbind.socket: active",
+      "veredito": "desvio",
+      "severidade": "alto"
+    },
+    {
+      "regra": "swap.habilitado",
+      "esperado": false,
+      "encontrado": false,
+      "veredito": "conforme"
+    },
+    {
+      "regra": "portas_em_escuta.publicas_permitidas",
+      "esperado": [
+        22
+      ],
+      "encontrado": "publicas fora da lista: 111",
+      "veredito": "desvio",
+      "severidade": "critico"
+    },
+    {
+      "regra": "portas_em_escuta.somente_rede_interna",
+      "esperado": [
+        9100
+      ],
+      "encontrado": "9100 em 0.0.0.0",
+      "veredito": "desvio",
+      "severidade": "critico"
+    },
+    {
+      "regra": "chaves_ssh.emitidas_por",
+      "esperado": "metacortex-platform",
+      "encontrado": "dozer@notebook-pessoal",
+      "veredito": "desvio",
+      "severidade": "critico"
+    },
+    {
+      "regra": "ssh.login_de_root",
+      "esperado": false,
+      "encontrado": null,
+      "veredito": "nao_verificado",
+      "motivo": "exige privilegio que o usuario da coleta nao tem"
+    },
+    {
+      "regra": "ntp.sincronizado",
+      "esperado": true,
+      "encontrado": true,
+      "veredito": "conforme"
+    }
+  ],
+  "resumo": {
+    "conforme": 4,
+    "desvio": 6,
+    "nao_verificado": 1,
+    "por_severidade": {
+      "medio": 1,
+      "alto": 2,
+      "critico": 3
+    }
+  }
+}

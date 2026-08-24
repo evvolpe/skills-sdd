@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Dashboard do cluster — Metacortex</title>
+<style>
+:root{--bg:#0f1115;--painel:#171a21;--linha:#252a34;--txt:#dfe3ea;--fraco:#8b93a3;
+--ok:#3fb950;--alerta:#d29922;--ruim:#f85149;--azul:#58a6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+header{padding:12px 18px;border-bottom:1px solid var(--linha);display:flex;
+gap:16px;align-items:center;flex-wrap:wrap;background:var(--painel)}
+h1{font-size:15px;margin:0;font-weight:600}
+.ctx{color:var(--fraco);font-size:12px}
+.ctx b{color:var(--azul);font-weight:600}
+input,select,button{background:#0d1017;color:var(--txt);border:1px solid var(--linha);
+border-radius:6px;padding:6px 10px;font:inherit;font-size:13px}
+button{cursor:pointer}
+button:hover{border-color:var(--azul)}
+main{padding:16px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+section{background:var(--painel);border:1px solid var(--linha);border-radius:8px;
+overflow:hidden;min-width:0}
+section.largo{grid-column:1/-1}
+h2{font-size:12px;margin:0;padding:9px 12px;border-bottom:1px solid var(--linha);
+text-transform:uppercase;letter-spacing:.08em;color:var(--fraco);
+display:flex;justify-content:space-between}
+.corpo{max-height:340px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--fraco);font-weight:500;padding:6px 12px;
+position:sticky;top:0;background:var(--painel);border-bottom:1px solid var(--linha)}
+td{padding:5px 12px;border-bottom:1px solid #1c2029;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.ns{color:var(--fraco)}
+.ok{color:var(--ok)} .ruim{color:var(--ruim)} .alerta{color:var(--alerta)}
+.motivo{color:var(--fraco);font-size:11.5px}
+.vazio{padding:14px 12px;color:var(--fraco)}
+.faixa{margin:0;padding:10px 18px;background:#2d1418;border-bottom:1px solid #58201f;
+color:#ffb4ab}
+.faixa.cred{background:#2d2410;border-color:#5a4a16;color:#f0cf7a}
+.aviso{padding:12px;color:var(--alerta);font-size:12.5px}
+.msg{white-space:pre-wrap;word-break:break-word}
+</style></head><body>
+<header>
+  <h1>Dashboard do cluster</h1>
+  <span class="ctx" id="ctx">carregando…</span>
+  <span style="flex:1"></span>
+  <select id="ns"><option value="">todos os namespaces</option></select>
+  <input id="busca" placeholder="buscar por nome…" size="22">
+  <button id="recarregar">recarregar</button>
+  <label class="ctx"><input type="checkbox" id="auto"> auto <span id="seg"></span></label>
+</header>
+<div id="faixa"></div>
+<main>
+  <section><h2>Namespaces <span id="c-ns"></span></h2><div class="corpo" id="p-namespaces"></div></section>
+  <section><h2>Deployments <span id="c-deployments"></span></h2><div class="corpo" id="p-deployments"></div></section>
+  <section><h2>Pods <span id="c-pods"></span></h2><div class="corpo" id="p-pods"></div></section>
+  <section><h2>Services <span id="c-services"></span></h2><div class="corpo" id="p-services"></div></section>
+  <section class="largo"><h2>Eventos recentes <span id="c-eventos"></span></h2><div class="corpo" id="p-eventos"></div></section>
+</main>
+<script>
+let dados = null;
+window.__SNAPSHOT__ = {"contexto": {"contexto": "context-cluster1-cw34v3uwn2q", "cluster": "cluster-cluster1-cw34v3uwn2q", "servidor": "https://apiserver-do-parque:6443"}, "avisos": {}, "erro_geral": null, "pods": [{"nome": "coredns-545758b544-bvd5m", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "coredns-545758b544-kh5xz", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "coredns-545758b544-nk9r8", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "csi-oci-node-4j49r", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "csi-oci-node-j6gfh", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "csi-oci-node-tw45l", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "kube-dns-autoscaler-79b8c97c-x7ms2", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "kube-proxy-f58jz", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "kube-proxy-hlhzx", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "kube-proxy-zgxpf", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "proxymux-client-j5j87", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "proxymux-client-st8cr", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 1, "motivo": null, "no": "10.0.10.254"}, {"nome": "proxymux-client-zlsqf", "namespace": "kube-system", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "vcn-native-ip-cni-267tq", "namespace": "kube-system", "estado": "Running", "prontos": "2/2", "ok": true, "reinicios": 2, "motivo": null, "no": "10.0.10.254"}, {"nome": "vcn-native-ip-cni-7cs6c", "namespace": "kube-system", "estado": "Running", "prontos": "2/2", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "vcn-native-ip-cni-qsjmn", "namespace": "kube-system", "estado": "Running", "prontos": "2/2", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "host-parque-01", "namespace": "lab-dev", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "nyx-api-5d6fbd58cd-756tw", "namespace": "nyx-dev", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 2, "motivo": "Error (1)", "no": "10.0.10.44"}, {"nome": "nyx-postgres-67c5dc94f-kt6qr", "namespace": "nyx-dev", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "nyx-api-656789474b-p25f9", "namespace": "nyx-prod", "estado": "ImageInspectError", "prontos": "0/1", "ok": false, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "nyx-api-656789474b-qc8m6", "namespace": "nyx-prod", "estado": "ImageInspectError", "prontos": "0/1", "ok": false, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "nyx-api-75b596f597-k2pf5", "namespace": "nyx-prod", "estado": "OOMKilled", "prontos": "0/1", "ok": false, "reinicios": 32, "motivo": "OOMKilled (137)", "no": "10.0.10.254"}, {"nome": "nyx-postgres-57b9496c9b-85j96", "namespace": "nyx-prod", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "nyx-api-5fcfcddff6-9dthz", "namespace": "nyx-stg", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "nyx-api-5fcfcddff6-9wdjv", "namespace": "nyx-stg", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "nyx-postgres-57b9496c9b-7vjxk", "namespace": "nyx-stg", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "orion-postgres-9b8c786cb-2hdb5", "namespace": "orion-prod", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "orion-web-c789f8bdc-jsp8s", "namespace": "orion-prod", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "orion-web-c789f8bdc-w9cdx", "namespace": "orion-prod", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "orion-postgres-586bd6b449-sdsn9", "namespace": "orion-stg", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "orion-web-5555b9b68f-64jrv", "namespace": "orion-stg", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}, {"nome": "orion-web-5555b9b68f-kjlt2", "namespace": "orion-stg", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.66"}, {"nome": "orion-web-5555b9b68f-vwvc7", "namespace": "orion-stg", "estado": "Running", "prontos": "1/1", "ok": true, "reinicios": 0, "motivo": null, "no": "10.0.10.254"}, {"nome": "orion-web-5cfc74cb64-wtq6m", "namespace": "orion-stg", "estado": "ImagePullBackOff", "prontos": "0/1", "ok": false, "reinicios": 0, "motivo": null, "no": "10.0.10.44"}], "deployments": [{"nome": "coredns", "namespace": "kube-system", "prontos": "3/3", "ok": true, "razao": null}, {"nome": "kube-dns-autoscaler", "namespace": "kube-system", "prontos": "1/1", "ok": true, "razao": null}, {"nome": "nyx-api", "namespace": "nyx-dev", "prontos": "1/1", "ok": true, "razao": null}, {"nome": "nyx-postgres", "namespace": "nyx-dev", "prontos": "1/1", "ok": true, "razao": null}, {"nome": "nyx-api", "namespace": "nyx-prod", "prontos": "0/2", "ok": false, "razao": "ProgressDeadlineExceeded"}, {"nome": "nyx-postgres", "namespace": "nyx-prod", "prontos": "1/1", "ok": true, "razao": null}, {"nome": "nyx-api", "namespace": "nyx-stg", "prontos": "2/2", "ok": true, "razao": null}, {"nome": "nyx-postgres", "namespace": "nyx-stg", "prontos": "1/1", "ok": true, "razao": null}, {"nome": "orion-postgres", "namespace": "orion-prod", "prontos": "1/1", "ok": true, "razao": null}, {"nome": "orion-web", "namespace": "orion-prod", "prontos": "2/2", "ok": true, "razao": null}, {"nome": "orion-postgres", "namespace": "orion-stg", "prontos": "1/1", "ok": true, "razao": null}, {"nome": "orion-web", "namespace": "orion-stg", "prontos": "3/3", "ok": true, "razao": "ProgressDeadlineExceeded"}], "services": [{"nome": "kubernetes", "namespace": "default", "tipo": "ClusterIP", "portas": "443→6443, 12250→12250", "endpoint": true, "ok": true}, {"nome": "kube-dns", "namespace": "kube-system", "tipo": "ClusterIP", "portas": "53→53, 53→53, 9153→9153", "endpoint": true, "ok": true}, {"nome": "nyx-api", "namespace": "nyx-dev", "tipo": "ClusterIP", "portas": "80→http", "endpoint": true, "ok": true}, {"nome": "nyx-postgres", "namespace": "nyx-dev", "tipo": "ClusterIP", "portas": "5432→postgres", "endpoint": true, "ok": true}, {"nome": "nyx-api", "namespace": "nyx-prod", "tipo": "ClusterIP", "portas": "80→8080", "endpoint": true, "ok": true}, {"nome": "nyx-postgres", "namespace": "nyx-prod", "tipo": "ClusterIP", "portas": "5432→5432", "endpoint": true, "ok": true}, {"nome": "nyx-api", "namespace": "nyx-stg", "tipo": "ClusterIP", "portas": "80→8080", "endpoint": false, "ok": false}, {"nome": "nyx-postgres", "namespace": "nyx-stg", "tipo": "ClusterIP", "portas": "5432→5432", "endpoint": true, "ok": true}, {"nome": "orion-postgres", "namespace": "orion-prod", "tipo": "ClusterIP", "portas": "5432→postgres", "endpoint": true, "ok": true}, {"nome": "orion-web", "namespace": "orion-prod", "tipo": "ClusterIP", "portas": "80→http", "endpoint": true, "ok": true}, {"nome": "orion-postgres", "namespace": "orion-stg", "tipo": "ClusterIP", "portas": "5432→5432", "endpoint": true, "ok": true}, {"nome": "orion-web", "namespace": "orion-stg", "tipo": "ClusterIP", "portas": "80→5000", "endpoint": true, "ok": true}], "eventos": [{"namespace": "nyx-prod", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/nyx-api-75b596f597-k2pf5", "mensagem": "Container image \"docker.io/fabricioveronez/kube-news:v1\" already present on machine and can be accessed by the pod", "contagem": 32, "quando": "2026-08-24T21:06:31Z"}, {"namespace": "nyx-prod", "tipo": "Warning", "motivo": "InspectFailed", "objeto": "Pod/nyx-api-656789474b-p25f9", "mensagem": "Failed to inspect image \"\": rpc error: code = Unknown desc = short name mode is enforcing, but image name fabricioveronez/kube-news:v1 returns ambiguous list", "contagem": 645, "quando": "2026-08-24T21:04:47Z"}, {"namespace": "nyx-prod", "tipo": "Warning", "motivo": "InspectFailed", "objeto": "Pod/nyx-api-656789474b-qc8m6", "mensagem": "Failed to inspect image \"\": rpc error: code = Unknown desc = short name mode is enforcing, but image name fabricioveronez/kube-news:v1 returns ambiguous list", "contagem": 648, "quando": "2026-08-24T21:04:42Z"}, {"namespace": "orion-stg", "tipo": "Normal", "motivo": "BackOff", "objeto": "Pod/orion-web-5cfc74cb64-wtq6m", "mensagem": "Back-off pulling image \"docker.io/fabricioveronez/fake-shop:v1.14.2\"", "contagem": 595, "quando": "2026-08-24T21:04:22Z"}, {"namespace": "orion-stg", "tipo": "Warning", "motivo": "Failed", "objeto": "Pod/orion-web-5cfc74cb64-wtq6m", "mensagem": "Error: ImagePullBackOff", "contagem": 595, "quando": "2026-08-24T21:04:22Z"}, {"namespace": "nyx-prod", "tipo": "Warning", "motivo": "BackOff", "objeto": "Pod/nyx-api-75b596f597-k2pf5", "mensagem": "Back-off restarting failed container api in pod nyx-api-75b596f597-k2pf5_nyx-prod(bfe9d586-86bf-41f2-87b1-f01e7af23b44)", "contagem": 119, "quando": "2026-08-24T21:02:46Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Killing", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Stopping container web", "contagem": 1, "quando": "2026-08-24T20:58:55Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "SuccessfulDelete", "objeto": "ReplicaSet/orion-web-6cc658c56f", "mensagem": "Deleted pod: orion-web-6cc658c56f-qv6mx", "contagem": 1, "quando": "2026-08-24T20:58:55Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/orion-web", "mensagem": "Scaled down replica set orion-web-6cc658c56f from 1 to 0", "contagem": 1, "quando": "2026-08-24T20:58:55Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Unhealthy", "objeto": "Pod/orion-web-c789f8bdc-jsp8s", "mensagem": "Startup probe failed: Get \"http://10.0.10.67:5000/metrics\": dial tcp 10.0.10.67:5000: connect: connection refused", "contagem": 1, "quando": "2026-08-24T20:58:50Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/orion-web-c789f8bdc-jsp8s", "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod", "contagem": 1, "quando": "2026-08-24T20:58:47Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/orion-web-c789f8bdc-jsp8s", "mensagem": "Container created", "contagem": 1, "quando": "2026-08-24T20:58:47Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Started", "objeto": "Pod/orion-web-c789f8bdc-jsp8s", "mensagem": "Container started", "contagem": 1, "quando": "2026-08-24T20:58:47Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Killing", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Stopping container web", "contagem": 1, "quando": "2026-08-24T20:58:44Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "SuccessfulDelete", "objeto": "ReplicaSet/orion-web-6cc658c56f", "mensagem": "Deleted pod: orion-web-6cc658c56f-rsp7r", "contagem": 1, "quando": "2026-08-24T20:58:44Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "SuccessfulCreate", "objeto": "ReplicaSet/orion-web-c789f8bdc", "mensagem": "Created pod: orion-web-c789f8bdc-jsp8s", "contagem": 1, "quando": "2026-08-24T20:58:44Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/orion-web", "mensagem": "Scaled down replica set orion-web-6cc658c56f from 2 to 1", "contagem": 1, "quando": "2026-08-24T20:58:44Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/orion-web", "mensagem": "Scaled up replica set orion-web-c789f8bdc from 1 to 2", "contagem": 1, "quando": "2026-08-24T20:58:44Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Scheduled", "objeto": "Pod/orion-web-c789f8bdc-jsp8s", "mensagem": "Successfully assigned orion-prod/orion-web-c789f8bdc-jsp8s to 10.0.10.44", "contagem": 1, "quando": "2026-08-24T20:58:44.711447Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Unhealthy", "objeto": "Pod/orion-web-c789f8bdc-w9cdx", "mensagem": "Startup probe failed: Get \"http://10.0.10.38:5000/metrics\": dial tcp 10.0.10.38:5000: connect: connection refused", "contagem": 1, "quando": "2026-08-24T20:58:39Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Unhealthy", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Readiness probe failed: HTTP probe failed with statuscode: 500", "contagem": 10, "quando": "2026-08-24T20:58:37Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/orion-web-c789f8bdc-w9cdx", "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod", "contagem": 1, "quando": "2026-08-24T20:58:36Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/orion-web-c789f8bdc-w9cdx", "mensagem": "Container created", "contagem": 1, "quando": "2026-08-24T20:58:36Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Started", "objeto": "Pod/orion-web-c789f8bdc-w9cdx", "mensagem": "Container started", "contagem": 1, "quando": "2026-08-24T20:58:36Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "SuccessfulCreate", "objeto": "ReplicaSet/orion-web-c789f8bdc", "mensagem": "Created pod: orion-web-c789f8bdc-w9cdx", "contagem": 1, "quando": "2026-08-24T20:58:34Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/orion-web", "mensagem": "Scaled up replica set orion-web-c789f8bdc from 0 to 1", "contagem": 1, "quando": "2026-08-24T20:58:34Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Scheduled", "objeto": "Pod/orion-web-c789f8bdc-w9cdx", "mensagem": "Successfully assigned orion-prod/orion-web-c789f8bdc-w9cdx to 10.0.10.254", "contagem": 1, "quando": "2026-08-24T20:58:34.098874Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Unhealthy", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Readiness probe failed: HTTP probe failed with statuscode: 500", "contagem": 9, "quando": "2026-08-24T20:58:30Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/nyx-api-5d6fbd58cd-756tw", "mensagem": "Container created", "contagem": 3, "quando": "2026-08-24T20:57:22Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Started", "objeto": "Pod/nyx-api-5d6fbd58cd-756tw", "mensagem": "Container started", "contagem": 3, "quando": "2026-08-24T20:57:22Z"}, {"namespace": "nyx-dev", "tipo": "Warning", "motivo": "Unhealthy", "objeto": "Pod/nyx-api-5d6fbd58cd-756tw", "mensagem": "Readiness probe failed: Get \"http://10.0.10.64:8080/ready\": dial tcp 10.0.10.64:8080: connect: connection refused", "contagem": 3, "quando": "2026-08-24T20:57:22Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/nyx-api-5d6fbd58cd-756tw", "mensagem": "Container image \"docker.io/fabricioveronez/kube-news:v1\" already present on machine and can be accessed by the pod", "contagem": 5, "quando": "2026-08-24T20:57:21Z"}, {"namespace": "nyx-dev", "tipo": "Warning", "motivo": "BackOff", "objeto": "Pod/nyx-api-5d6fbd58cd-756tw", "mensagem": "Back-off restarting failed container api in pod nyx-api-5d6fbd58cd-756tw_nyx-dev(42ccce6e-b8c4-4a65-95eb-0a15c2d15e6f)", "contagem": 3, "quando": "2026-08-24T20:57:10Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Unhealthy", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Startup probe failed: Get \"http://10.0.10.221:5000/metrics\": dial tcp 10.0.10.221:5000: connect: connection refused", "contagem": 1, "quando": "2026-08-24T20:57:06Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Unhealthy", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Startup probe failed: Get \"http://10.0.10.28:5000/metrics\": dial tcp 10.0.10.28:5000: connect: connection refused", "contagem": 1, "quando": "2026-08-24T20:57:06Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr", "mensagem": "Container created", "contagem": 1, "quando": "2026-08-24T20:57:05Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Started", "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr", "mensagem": "Container started", "contagem": 1, "quando": "2026-08-24T20:57:05Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5", "mensagem": "Container image \"docker.io/library/postgres:16-alpine\" already present on machine and can be accessed by the pod", "contagem": 3, "quando": "2026-08-24T20:57:05Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5", "mensagem": "Container created", "contagem": 1, "quando": "2026-08-24T20:57:05Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Started", "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5", "mensagem": "Container started", "contagem": 1, "quando": "2026-08-24T20:57:05Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr", "mensagem": "Container image \"docker.io/library/postgres:16-alpine\" already present on machine and can be accessed by the pod", "contagem": 3, "quando": "2026-08-24T20:57:04Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Container created", "contagem": 1, "quando": "2026-08-24T20:57:04Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Started", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Container started", "contagem": 1, "quando": "2026-08-24T20:57:04Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Container created", "contagem": 1, "quando": "2026-08-24T20:57:03Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Started", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Container started", "contagem": 1, "quando": "2026-08-24T20:57:03Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod", "contagem": 3, "quando": "2026-08-24T20:57:03Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Pulled", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Container image \"docker.io/fabricioveronez/fake-shop:v1\" already present on machine and can be accessed by the pod", "contagem": 3, "quando": "2026-08-24T20:57:02Z"}, {"namespace": "nyx-dev", "tipo": "Warning", "motivo": "Failed", "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr", "mensagem": "Error: secret \"nyx-db\" not found", "contagem": 2, "quando": "2026-08-24T20:56:54Z"}, {"namespace": "nyx-dev", "tipo": "Warning", "motivo": "Failed", "objeto": "Pod/nyx-api-5d6fbd58cd-756tw", "mensagem": "Error: secret \"nyx-db\" not found", "contagem": 2, "quando": "2026-08-24T20:56:51Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "SuccessfulCreate", "objeto": "ReplicaSet/nyx-postgres-67c5dc94f", "mensagem": "Created pod: nyx-postgres-67c5dc94f-kt6qr", "contagem": 1, "quando": "2026-08-24T20:56:51Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/nyx-postgres", "mensagem": "Scaled up replica set nyx-postgres-67c5dc94f from 0 to 1", "contagem": 1, "quando": "2026-08-24T20:56:51Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Scheduled", "objeto": "Pod/nyx-postgres-67c5dc94f-kt6qr", "mensagem": "Successfully assigned nyx-dev/nyx-postgres-67c5dc94f-kt6qr to 10.0.10.66", "contagem": 1, "quando": "2026-08-24T20:56:51.102726Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Failed", "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5", "mensagem": "Error: secret \"orion-db\" not found", "contagem": 2, "quando": "2026-08-24T20:56:50Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "SuccessfulCreate", "objeto": "ReplicaSet/nyx-api-5d6fbd58cd", "mensagem": "Created pod: nyx-api-5d6fbd58cd-756tw", "contagem": 1, "quando": "2026-08-24T20:56:49Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/nyx-api", "mensagem": "Scaled up replica set nyx-api-5d6fbd58cd from 0 to 1", "contagem": 1, "quando": "2026-08-24T20:56:49Z"}, {"namespace": "nyx-dev", "tipo": "Normal", "motivo": "Scheduled", "objeto": "Pod/nyx-api-5d6fbd58cd-756tw", "mensagem": "Successfully assigned nyx-dev/nyx-api-5d6fbd58cd-756tw to 10.0.10.44", "contagem": 1, "quando": "2026-08-24T20:56:49.359181Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Failed", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Error: secret \"orion-db\" not found", "contagem": 2, "quando": "2026-08-24T20:56:48Z"}, {"namespace": "orion-prod", "tipo": "Warning", "motivo": "Failed", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Error: secret \"orion-db\" not found", "contagem": 2, "quando": "2026-08-24T20:56:48Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "SuccessfulCreate", "objeto": "ReplicaSet/orion-postgres-9b8c786cb", "mensagem": "Created pod: orion-postgres-9b8c786cb-2hdb5", "contagem": 1, "quando": "2026-08-24T20:56:47Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/orion-postgres", "mensagem": "Scaled up replica set orion-postgres-9b8c786cb from 0 to 1", "contagem": 1, "quando": "2026-08-24T20:56:47Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Scheduled", "objeto": "Pod/orion-postgres-9b8c786cb-2hdb5", "mensagem": "Successfully assigned orion-prod/orion-postgres-9b8c786cb-2hdb5 to 10.0.10.254", "contagem": 1, "quando": "2026-08-24T20:56:47.302528Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "SuccessfulCreate", "objeto": "ReplicaSet/orion-web-6cc658c56f", "mensagem": "Created pod: orion-web-6cc658c56f-rsp7r", "contagem": 1, "quando": "2026-08-24T20:56:46Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "SuccessfulCreate", "objeto": "ReplicaSet/orion-web-6cc658c56f", "mensagem": "Created pod: orion-web-6cc658c56f-qv6mx", "contagem": 1, "quando": "2026-08-24T20:56:46Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Scheduled", "objeto": "Pod/orion-web-6cc658c56f-qv6mx", "mensagem": "Successfully assigned orion-prod/orion-web-6cc658c56f-qv6mx to 10.0.10.66", "contagem": 1, "quando": "2026-08-24T20:56:46.182924Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "Scheduled", "objeto": "Pod/orion-web-6cc658c56f-rsp7r", "mensagem": "Successfully assigned orion-prod/orion-web-6cc658c56f-rsp7r to 10.0.10.44", "contagem": 1, "quando": "2026-08-24T20:56:46.165427Z"}, {"namespace": "orion-prod", "tipo": "Normal", "motivo": "ScalingReplicaSet", "objeto": "Deployment/orion-web", "mensagem": "Scaled up replica set orion-web-6cc658c56f from 0 to 2", "contagem": 1, "quando": "2026-08-24T20:56:45Z"}, {"namespace": "nyx-prod", "tipo": "Normal", "motivo": "Created", "objeto": "Pod/nyx-api-75b596f597-k2pf5", "mensagem": "Container created", "contagem": 31, "quando": "2026-08-24T20:56:12Z"}], "namespaces": [{"nome": "default", "fase": "Active", "pods": 0}, {"nome": "kube-node-lease", "fase": "Active", "pods": 0}, {"nome": "kube-public", "fase": "Active", "pods": 0}, {"nome": "kube-system", "fase": "Active", "pods": 16}, {"nome": "lab-dev", "fase": "Active", "pods": 1}, {"nome": "nyx-dev", "fase": "Active", "pods": 2}, {"nome": "nyx-prod", "fase": "Active", "pods": 4}, {"nome": "nyx-stg", "fase": "Active", "pods": 3}, {"nome": "orion-prod", "fase": "Active", "pods": 3}, {"nome": "orion-stg", "fase": "Active", "pods": 5}]};
+const INTERVALO = 15;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function filtrar(linhas){
+  const ns = document.getElementById("ns").value;
+  const q = document.getElementById("busca").value.trim().toLowerCase();
+  return linhas.filter(l =>
+    (!ns || l.namespace === ns) &&
+    (!q || (l.nome || l.objeto || "").toLowerCase().includes(q)));
+}
+
+function tabela(id, linhas, colunas, aviso){
+  const alvo = document.getElementById("p-" + id);
+  const contador = document.getElementById("c-" + id);
+  if (aviso){
+    alvo.innerHTML = '<div class="aviso">sem permissão para ler ' + id +
+      ' neste contexto<div class="motivo msg">' + esc(aviso.mensagem) + '</div></div>';
+    contador.textContent = "—";
+    return;
+  }
+  contador.textContent = linhas.length;
+  if (!linhas.length){ alvo.innerHTML = '<div class="vazio">nada aqui</div>'; return; }
+  alvo.innerHTML = "<table><thead><tr>" +
+    colunas.map(c => "<th>" + c[0] + "</th>").join("") + "</tr></thead><tbody>" +
+    linhas.map(l => "<tr>" + colunas.map(c => "<td>" + c[1](l) + "</td>").join("") + "</tr>").join("") +
+    "</tbody></table>";
+}
+
+function estadoPod(p){
+  const bom = p.ok && ["Running","Succeeded"].includes(p.estado);
+  const classe = bom ? "ok" : (p.estado === "Pending" ? "alerta" : "ruim");
+  let saida = '<span class="' + classe + '">' + esc(p.estado) + "</span>";
+  if (p.motivo) saida += '<div class="motivo">' + esc(p.motivo) + "</div>";
+  return saida;
+}
+
+function pintar(){
+  if (!dados) return;
+  const c = dados.contexto || {};
+  document.getElementById("ctx").innerHTML =
+    "contexto <b>" + esc(c.contexto || "?") + "</b> · " + esc(c.servidor || "");
+
+  const faixa = document.getElementById("faixa");
+  if (dados.erro_geral){
+    const cred = dados.erro_geral.tipo === "credencial";
+    faixa.innerHTML = '<p class="faixa' + (cred ? " cred" : "") + '">' +
+      (cred ? "Credencial inválida ou expirada para este contexto."
+            : "O cluster do contexto corrente não respondeu.") +
+      '<br><span class="msg">' + esc(dados.erro_geral.mensagem) + "</span></p>";
+  } else faixa.innerHTML = "";
+
+  const sel = document.getElementById("ns");
+  if (sel.options.length <= 1 && (dados.namespaces || []).length){
+    for (const n of dados.namespaces)
+      sel.insertAdjacentHTML("beforeend",
+        '<option value="' + esc(n.nome) + '">' + esc(n.nome) + "</option>");
+  }
+
+  const av = dados.avisos || {};
+  tabela("namespaces", filtrar((dados.namespaces||[]).map(n => ({...n, namespace:n.nome}))), [
+    ["nome", n => esc(n.nome)],
+    ["fase", n => esc(n.fase)],
+    ["pods", n => n.pods],
+  ], av.namespaces);
+
+  tabela("deployments", filtrar(dados.deployments||[]), [
+    ["namespace", d => '<span class="ns">' + esc(d.namespace) + "</span>"],
+    ["nome", d => esc(d.nome)],
+    ["prontos", d => '<span class="' + (d.ok?"ok":"ruim") + '">' + esc(d.prontos) + "</span>" +
+                     (d.razao ? '<div class="motivo">' + esc(d.razao) + "</div>" : "")],
+  ], av.deployments);
+
+  tabela("pods", filtrar(dados.pods||[]), [
+    ["namespace", p => '<span class="ns">' + esc(p.namespace) + "</span>"],
+    ["nome", p => esc(p.nome)],
+    ["estado", estadoPod],
+    ["prontos", p => '<span class="' + (p.ok?"ok":"ruim") + '">' + esc(p.prontos) + "</span>"],
+    ["restarts", p => p.reinicios > 0
+        ? '<span class="alerta">' + p.reinicios + "</span>" : "0"],
+  ], av.pods);
+
+  tabela("services", filtrar(dados.services||[]), [
+    ["namespace", s => '<span class="ns">' + esc(s.namespace) + "</span>"],
+    ["nome", s => esc(s.nome)],
+    ["tipo", s => esc(s.tipo)],
+    ["portas", s => esc(s.portas)],
+    ["endpoint", s => s.endpoint ? '<span class="ok">sim</span>'
+                                 : '<span class="ruim">sem endpoint</span>'],
+  ], av.services);
+
+  tabela("eventos", filtrar(dados.eventos||[]), [
+    ["namespace", e => '<span class="ns">' + esc(e.namespace) + "</span>"],
+    ["tipo", e => '<span class="' + (e.tipo==="Warning"?"alerta":"") + '">' + esc(e.tipo) + "</span>"],
+    ["motivo", e => esc(e.motivo)],
+    ["objeto", e => esc(e.objeto)],
+    ["mensagem", e => '<span class="msg">' + esc(e.mensagem) + "</span>" +
+                      (e.contagem > 1 ? '<span class="motivo"> ×' + e.contagem + "</span>" : "")],
+    ["quando", e => esc((e.quando||"").replace("T"," ").replace("Z",""))],
+  ], av.eventos);
+}
+
+async function carregar(){
+  const botao = document.getElementById("recarregar");
+  botao.disabled = true; botao.textContent = "lendo…";
+  try{
+    dados = window.__SNAPSHOT__;
+    pintar();
+  }catch(e){
+    document.getElementById("faixa").innerHTML =
+      '<p class="faixa">o processo local do dashboard não respondeu: ' + esc(e) + "</p>";
+  }finally{ botao.disabled = false; botao.textContent = "recarregar"; }
+}
+
+document.getElementById("recarregar").onclick = carregar;
+document.getElementById("ns").onchange = pintar;
+document.getElementById("busca").oninput = pintar;
+
+let timer = null;
+const auto = document.getElementById("auto");
+document.getElementById("seg").textContent = "(" + INTERVALO + "s)";
+auto.onchange = () => {
+  clearInterval(timer);
+  if (auto.checked) timer = setInterval(carregar, INTERVALO * 1000);
+};
+if (INTERVALO > 0 && false){ auto.checked = true; auto.onchange(); }
+carregar();
+</script></body></html>

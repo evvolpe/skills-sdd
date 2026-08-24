@@ -1,0 +1,30 @@
+=== Auditoria: existe algum caminho de escrita no código? ===
+
+1. Verbos permitidos (lista branca, checada antes de montar o comando):
+30:VERBOS_PERMITIDOS = frozenset({"get", "version", "config"})
+
+2. Todo verbo que o código chega a passar para kubectl():
+   config
+   get
+   version
+
+3. Verbos de escrita mencionados em qualquer lugar do código:
+   33:# Permite apontar para um wrapper (ex.: cluster com plugin de credencial exec).
+   86:            return casado.group(1).replace('\\"', '"')
+   392:  <label class="ctx"><input type="checkbox" id="auto"> auto <span id="seg"></span></label>
+   406:const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
+   503:    ["quando", e => esc((e.quando||"").replace("T"," ").replace("Z",""))],
+   553:            pagina = (PAGINA.replace("__INTERVALO__", str(intervalo))
+   554:                            .replace("__LIGADO__", "true" if self.intervalo else "false"))
+
+4. Métodos HTTP que o servidor aceita:
+   546:    def do_GET(self):
+   560:    def do_POST(self):
+   563:    do_PUT = do_PATCH = do_DELETE = do_POST
+
+5. Prova em execução — verbo fora da lista é recusado antes de sair do processo:
+   delete   recusado: operação recusada: 'delete' não está na lista de verbos de leitura
+   apply    recusado: operação recusada: 'apply' não está na lista de verbos de leitura
+   scale    recusado: operação recusada: 'scale' não está na lista de verbos de leitura
+   patch    recusado: operação recusada: 'patch' não está na lista de verbos de leitura
+   exec     recusado: operação recusada: 'exec' não está na lista de verbos de leitura

@@ -1,0 +1,11 @@
+=== Prova: a chave privada não aparece em nenhuma saída ===
+
+ARQUIVO                                     caminho   PRIVATE_KEY   material
+execucao-1.json                                   0             0          0
+execucao-2.json                                   0             0          0
+execucao-1-markdown.txt                           0             0          0
+execucao-host-inalcancavel.txt                    0             0          0
+
+A mensagem de erro que naturalmente conteria o caminho sai depurada:
+  $ inventario.py --key /nao/existe/id_ed25519
+  ERRO: chave privada não encontrada em <chave>
